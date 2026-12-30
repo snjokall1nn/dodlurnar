@@ -53,7 +53,7 @@ const CONTENT = {
   links: {
     spotify: "https://open.spotify.com/artist/1yuxORCDDBa2EqYyQz30Er",
     instagram: "https://www.instagram.com/dora.and.the.dates",
-    youtube: "https://www.youtube.com/@Dodlurnar",
+    youtube: "https://youtube.com/@dodlurnar",
     linktree: "https://linktr.ee/dodlurnar",
     booking: "https://outro.is/listamenn/dora-dodlurnar",
   },
