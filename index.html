@@ -30,7 +30,7 @@
   main,header,footer{position:relative;z-index:1}
   h1,h2,h3{font-family:'Archivo Black',sans-serif;text-transform:uppercase;line-height:1.02}
   h2{font-size:clamp(1.9rem,6vw,3.2rem);color:var(--red);margin-bottom:1.2rem}
-  section{padding:4.5rem 1.25rem;max-width:1080px;margin:0 auto}
+  section{padding:3rem 1.25rem;max-width:1080px;margin:0 auto}
   .btn{
     display:inline-block;background:var(--red);color:#fff;text-decoration:none;
     font-weight:800;text-transform:uppercase;letter-spacing:.04em;
@@ -42,9 +42,15 @@
   .btn.disabled{opacity:.55;pointer-events:none}
 
   header{
-    display:flex;justify-content:space-between;align-items:center;
-    padding:1rem 1.25rem;max-width:1080px;margin:0 auto;
+    position:sticky;top:0;z-index:10;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+    padding:.7rem 1.25rem;background:rgba(255,247,248,.88);backdrop-filter:blur(10px);
+    border-bottom:3px solid var(--ink);
   }
+  header nav.main{display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:800;text-transform:uppercase;font-size:.85rem}
+  header nav.main a{color:var(--ink);text-decoration:none}
+  header nav.main a:hover{color:var(--red)}
+  header nav.main a.book{color:var(--red)}
   .lang{display:flex;gap:.4rem;font-weight:800;text-transform:uppercase;font-size:.85rem}
   .lang button{
     font:inherit;cursor:pointer;background:none;border:2px solid var(--red);
@@ -53,7 +59,7 @@
   .lang button.active{background:var(--red);color:#fff}
   .stars{color:var(--red);letter-spacing:.35em;font-size:1rem}
 
-  .hero{text-align:center;padding-top:2rem}
+  .hero{text-align:center;padding-top:1.2rem}
   .hero img.logo{width:min(680px,92vw);height:auto;filter:drop-shadow(0 10px 24px rgba(217,4,41,.25))}
   .hero .tagline{font-size:clamp(1.05rem,3.4vw,1.5rem);font-weight:800;margin:1.4rem 0 2rem}
   .hero .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
@@ -68,6 +74,21 @@
     background:#fff;border:3px solid var(--ink);border-radius:24px;
     padding:2rem;box-shadow:8px 8px 0 var(--red);
   }
+  .ticket{position:relative;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:2rem;box-shadow:8px 8px 0 var(--red);overflow:hidden}
+  .ticket::before{content:"";position:absolute;top:0;bottom:0;right:110px;border-left:3px dashed var(--pink)}
+  .barcode{position:absolute;right:18px;top:50%;transform:translateY(-50%) rotate(90deg);font-family:monospace;font-weight:800;letter-spacing:.3em;color:var(--ink);opacity:.7;white-space:nowrap}
+  @media(max-width:640px){.ticket::before{display:none}.barcode{display:none}}
+  .gallery figure{background:#fff;padding:.7rem .7rem 2.2rem;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--pink)}
+  .gallery figure:nth-child(odd){transform:rotate(-2deg)}
+  .gallery figure:nth-child(even){transform:rotate(1.6deg)}
+  .gallery img{border:none;box-shadow:none;border-radius:6px}
+  .member{padding:0;overflow:hidden;text-align:center}
+  .member .card-top{background:linear-gradient(135deg,var(--red),var(--pink));color:#fff;padding:1.6rem 1rem 1.2rem}
+  .member .card-top .palm{font-size:2.6rem;display:block}
+  .member .card-top h3{color:#fff;margin:.4rem 0 0}
+  .member dl{padding:1rem 1.4rem 1.4rem;text-align:left}
+  .spotify-embed{border:3px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:8px 8px 0 var(--pink);background:#fff}
+  .spotify-embed iframe{display:block;width:100%;height:352px;border:0}
   .gig{font-size:clamp(1.3rem,4.5vw,2rem);font-weight:800;line-height:1.35}
   .gig .when{color:var(--red)}
 
@@ -133,7 +154,7 @@
     background-position:0 0, 60px 90px, 140px 40px;
   }
   .sparkle{
-    position:fixed;pointer-events:none;z-index:1;color:#ffb703;
+    position:fixed;pointer-events:none;z-index:0;color:#ffb703;
     text-shadow:0 0 8px rgba(255,183,3,.9),0 0 18px rgba(255,93,143,.6);
     animation:twinkle 2.6s ease-in-out infinite;user-select:none;
   }
@@ -171,7 +192,13 @@
 <div class="glitter-dust" aria-hidden="true"></div>
 
 <header>
-  <span class="stars" aria-hidden="true">⭐️⭐️⭐️</span>
+  <nav class="main">
+    <a href="#naesta-gigg" data-is="Gigg" data-en="Gig">Gigg</a>
+    <a href="#hlusta" data-is="Hlusta" data-en="Listen">Hlusta</a>
+    <a href="#myndbond" data-is="Myndbönd" data-en="Videos">Myndbönd</a>
+    <a href="#about">About the Dates</a>
+    <a class="book" href="#bokanir" data-is="Bókaðu okkur 💌" data-en="Book us 💌">Bókaðu okkur 💌</a>
+  </nav>
   <nav class="lang" aria-label="Tungumál / Language">
     <button id="lang-is" class="active" onclick="setLang('is')">Íslenska</button>
     <button id="lang-en" onclick="setLang('en')">English</button>
@@ -181,23 +208,25 @@
 <main>
   <section class="hero">
     <img class="logo" src="images/logo.png" alt="Dóra &amp; Döðlurnar">
-    <p class="tagline">An all girl pop/rock band from Iceland! ⭐️</p>
+    <p class="tagline" data-is="All-girl pop/rock band frá Íslandi! ⭐️" data-en="An all girl pop/rock band from Iceland! ⭐️">All-girl pop/rock band frá Íslandi! ⭐️</p>
     <div class="cta">
       <a class="btn" id="spotify-btn" href="#" target="_blank" rel="noopener" data-is="Hlusta á Spotify" data-en="Listen on Spotify">Hlusta á Spotify</a>
       <a class="btn ghost" href="#naesta-gigg" data-is="Næsta gigg" data-en="Next gig">Næsta gigg</a>
+      <a class="btn ghost" href="#bokanir" data-is="Bókaðu okkur 💌" data-en="Book us 💌">Bókaðu okkur 💌</a>
     </div>
     <figure>
       <img src="images/hero.jpg" alt="Dóra &amp; Döðlurnar á sviði">
-      <figcaption data-is="Á sviði, í hvítu og rauðu ❤️🤍" data-en="On stage, in white and red ❤️🤍">Á sviði, í hvítu og rauðu ❤️🤍</figcaption>
+      <figcaption data-is="Döðlurnar á sviði ⭐️" data-en="The Dates on stage ⭐️">Döðlurnar á sviði ⭐️</figcaption>
     </figure>
     <div class="glitter-spill" aria-hidden="true"></div>
   </section>
 
   <section id="naesta-gigg">
     <h2 data-is="Næsta gigg ⭐️" data-en="Next gig ⭐️">Næsta gigg ⭐️</h2>
-    <div class="card">
+    <div class="ticket">
       <p class="gig" id="gig-text"></p>
       <p style="margin-top:1.6rem"><a class="btn" id="ticket-btn" href="#" target="_blank" rel="noopener"></a></p>
+      <span class="barcode" aria-hidden="true">||| DÖÐLURNAR |||</span>
     </div>
   </section>
 
@@ -207,6 +236,14 @@
       <p class="gig" id="album-text"></p>
       <div class="countdown" id="countdown"></div>
       <a class="btn" id="presave-btn" href="#" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+
+  <section id="hlusta">
+    <h2 data-is="Hlustaðu á okkur 🎧" data-en="Listen to us 🎧">Hlustaðu á okkur 🎧</h2>
+    <div class="spotify-embed">
+      <iframe title="Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        src="https://open.spotify.com/embed/artist/1yuxORCDDBa2EqYyQz30Er?utm_source=generator"></iframe>
     </div>
   </section>
 
@@ -236,7 +273,7 @@
   </section>
 </main>
 
-<footer>
+<footer id="bokanir">
   <h2 data-is="Bókaðu okkur 💌" data-en="Book us 💌">Bókaðu okkur 💌</h2>
   <a class="btn" id="booking-btn" href="#" target="_blank" rel="noopener"
      data-is="Bókaðu okkur á Outro 💌" data-en="Book us on Outro 💌">Bókaðu okkur á Outro 💌</a>
@@ -247,7 +284,8 @@
     <a class="btn ghost" id="linktree-btn" href="#" target="_blank" rel="noopener">Linktree</a>
   </div>
   <div class="glitter-spill" aria-hidden="true"></div>
-  <small>Dóra &amp; Döðlurnar ⭐️ <span data-is="Myndir: Snjókallinn" data-en="Photos: Snjókallinn">Myndir: Snjókallinn</span></small>
+  <small>Dóra &amp; Döðlurnar ⭐️ <span data-is="Myndir:" data-en="Photos:">Myndir:</span>
+    <a href="https://snjokallinn.com" target="_blank" rel="noopener" style="color:var(--red);font-weight:800">Snjókallinn</a></small>
 </footer>
 
 <script src="content.js"></script>
@@ -275,7 +313,7 @@ const T = {
       p:{is:'Tónlistarmyndbandið kom út — horfðu hér fyrir ofan!',en:'The music video is out — watch it above!'} },
     { h:{is:'Menningarnótt',en:'Menningarnótt'},
       p:{is:'Petersen svítan, tryllt stemning.',en:'The Petersen suite, wild energy.'} },
-    { h:{is:'Stúdíó Sýrland',en:'Studio Sýrland'},
+    { h:{is:'Stúdíó Sýrland · nóvember 2026',en:'Studio Sýrland · November 2026'},
       p:{is:'Upptökur í fullum gangi.',en:'Recording in full swing.'} },
     { h:{is:'Platan er á leiðinni',en:'The album is coming'},
       p:{is:'Fylgist með ⭐️',en:'Stay tuned ⭐️'} },
@@ -306,8 +344,11 @@ function render(){
     `${g.venue}, ${g.city}<br><span class="when">${g.date} · kl. ${g.time}</span><br>${lang==='is' ? g.withWho : g.withWhoEn}`;
   const tb = document.getElementById('ticket-btn');
   if (g.ticketUrl){ tb.href = g.ticketUrl; tb.classList.remove('disabled'); tb.textContent = T.tickets[lang]; }
-  else { tb.removeAttribute('href'); tb.classList.add('disabled'); tb.textContent = `${T.tickets[lang]} · ${T.coming[lang]}`; }
+  else { tb.href = L.instagram; tb.classList.remove('disabled');
+         tb.textContent = lang==='is' ? 'Miðaupplýsingar á Instagram ⭐️' : 'Ticket info on Instagram ⭐️'; }
 
+  document.getElementById('platan').style.display =
+    (CONTENT.album.releaseDate || CONTENT.album.presaveUrl) ? '' : 'none';
   const pb = document.getElementById('presave-btn');
   if (CONTENT.album.presaveUrl){ pb.href = CONTENT.album.presaveUrl; pb.classList.remove('disabled'); pb.textContent = T.presave[lang]; }
   else { pb.removeAttribute('href'); pb.classList.add('disabled'); pb.textContent = `${T.presave[lang]} · ${T.coming[lang]}`; }
@@ -317,33 +358,43 @@ function render(){
     `${T.lastGig[lang]}: ${CONTENT.lastGig.venue}`;
   const gal = document.getElementById('gallery');
   gal.innerHTML = CONTENT.lastGig.photos.map(p =>
-    `<img src="${p}" alt="${CONTENT.lastGig.venue}" loading="lazy">`).join('')
-    + `<div class="placeholder">${T.photoSoon[lang]}</div>`.repeat(2);
+    `<figure><img src="${p}" alt="${CONTENT.lastGig.venue}" loading="lazy"></figure>`).join('');
 
   document.getElementById('videos').innerHTML = CONTENT.videos.map(v => `
     <a class="video" href="${v.url}" target="_blank" rel="noopener">
       <img src="https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg" alt="${v.title}" loading="lazy">
       <h3><span class="play">${T.watch[lang]}</span> · ${v.title}</h3>
-    </a>`).join('')
-    + `<div class="video"><div class="placeholder" style="min-height:100%">${T.coming[lang]} ⭐️</div></div>`;
+    </a>`).join('');
 
-  document.getElementById('members').innerHTML = CONTENT.members.map(m => `
-    <article class="member"><h3>${m.name}</h3><dl>
-      <dt>${T.instrument[lang]}</dt><dd>${m.instrument || T.coming[lang]}</dd>
-      <dt>${T.superpower[lang]}</dt><dd>${m.superpower || T.coming[lang]}</dd>
-      <dt>${T.favDate[lang]}</dt><dd>${m.favouriteDate || T.coming[lang]}</dd>
-    </dl></article>`).join('');
+  document.getElementById('members').innerHTML = CONTENT.members.map(m => {
+    const rows = [[T.instrument[lang], m.instrument],
+                  [T.superpower[lang], m.superpower],
+                  [T.favDate[lang], m.favouriteDate]]
+      .filter(([,v]) => v)
+      .map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    return `<article class="member">
+      <div class="card-top"><span class="palm">🌴</span><h3>${m.name}</h3></div>
+      ${rows ? `<dl>${rows}</dl>` : ''}
+    </article>`;
+  }).join('');
 
   document.getElementById('timeline').innerHTML = T.timeline.map(s =>
     `<li><h3>${s.h[lang]}</h3><p>${s.p[lang]}</p></li>`).join('');
 
-  document.getElementById('merch-grid').innerHTML = CONTENT.merch.map(m => `
-    <div class="card"><h3>${lang==='is' ? m.name : m.nameEn}</h3>
-      <p class="price">${m.price ? m.price + ' kr.' : '— kr.'}</p>
-      ${m.url
-        ? `<a class="btn" href="${m.url}" target="_blank" rel="noopener">${T.order[lang]}</a>`
-        : `<a class="btn disabled">${T.order[lang]} · ${T.coming[lang]}</a>`}
-    </div>`).join('');
+  const realMerch = CONTENT.merch.filter(m => m.price || m.url);
+  document.getElementById('merch-grid').innerHTML = realMerch.length
+    ? realMerch.map(m => `
+      <div class="card"><h3>${lang==='is' ? m.name : m.nameEn}</h3>
+        ${m.price ? `<p class="price">${m.price} kr.</p>` : ''}
+        ${m.url ? `<a class="btn" href="${m.url}" target="_blank" rel="noopener">${T.order[lang]}</a>` : ''}
+      </div>`).join('')
+    : `<div class="card" style="grid-column:1/-1;text-align:center">
+         <h3>${lang==='is' ? 'Döðludót er á leiðinni 👕' : 'Merch is on its way 👕'}</h3>
+         <p style="font-weight:600;margin:.8rem 0 1.4rem">${lang==='is'
+           ? 'Fylgist með á Instagram þegar það lendir ⭐️'
+           : 'Follow us on Instagram for the drop ⭐️'}</p>
+         <a class="btn" href="${L.instagram}" target="_blank" rel="noopener">Instagram</a>
+       </div>`;
 }
 
 function tickCountdown(){
