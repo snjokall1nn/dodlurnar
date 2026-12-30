@@ -15,7 +15,10 @@
     --ink:#161016; --paper:#fff7f8;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{overflow-x:clip}
+  img,iframe{max-width:100%}
+  h2{overflow-wrap:break-word}
   body{
     font-family:'Archivo',system-ui,sans-serif; color:var(--ink);
     background:var(--paper); overflow-x:hidden; position:relative;
@@ -204,6 +207,14 @@
     background-position:0 0,14px 9px,29px 4px;
     -webkit-mask-image:radial-gradient(ellipse 50% 100% at 50% 60%,#000 30%,transparent 72%);
             mask-image:radial-gradient(ellipse 50% 100% at 50% 60%,#000 30%,transparent 72%);
+  }
+  .member{padding:0}
+  .member .card-top{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  @media (max-width:640px){
+    h2{font-size:clamp(1.55rem,8.5vw,2.2rem)}
+    .gig{font-size:1.25rem}
+    .ticket .btn{width:100%;text-align:center}
+    .spotify-embed iframe{height:320px}
   }
   @media (prefers-reduced-motion: reduce){ .sparkle{animation:none;opacity:.6} }
 </style>
