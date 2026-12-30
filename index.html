@@ -118,7 +118,27 @@
   .video h3{padding:1.1rem 1.3rem;font-size:1.25rem}
   .video .play{color:var(--red)}
 
-  .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+  .members{
+    display:flex;gap:1rem;overflow-x:auto;padding:.4rem .2rem 1.2rem;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .members::-webkit-scrollbar{display:none}
+  .member{flex:0 0 min(240px,72vw);scroll-snap-align:center}
+  .slide-hint{text-align:center;font-weight:800;color:var(--red);margin-top:-.4rem;letter-spacing:.08em}
+  @media (max-width:640px){
+    section{padding:2.2rem 1rem}
+    header{padding:.6rem .8rem}
+    header nav.main{gap:.8rem;font-size:.78rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:62vw}
+    header nav.main::-webkit-scrollbar{display:none}
+    header nav.main a{white-space:nowrap}
+    .lang button{padding:.3rem .6rem}
+    .hero .cta{gap:.6rem}
+    .hero .cta .btn{padding:.8rem 1.1rem;font-size:.9rem}
+    .ticket,.card{padding:1.4rem}
+    .gallery{grid-template-columns:1fr}
+    .countdown div{min-width:70px;flex:1}
+    footer .links .btn{padding:.8rem 1.1rem}
+  }
   .member{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:1.6rem;box-shadow:6px 6px 0 var(--red)}
   .member h3{color:var(--red);font-size:1.5rem;margin-bottom:.8rem}
   .member dt{font-weight:800;text-transform:uppercase;font-size:.72rem;letter-spacing:.1em;opacity:.6;margin-top:.7rem}
@@ -260,6 +280,7 @@
   <section id="about">
     <h2>About the Dates 🌴</h2>
     <div class="members" id="members"></div>
+    <p class="slide-hint" aria-hidden="true">← 🌴 →</p>
   </section>
 
   <section id="sagan">
